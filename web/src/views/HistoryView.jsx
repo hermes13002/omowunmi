@@ -72,19 +72,19 @@ export default function HistoryView({ userId, onNavigate }) {
 
       {/* Top Stats Overview Cards */}
       <div className="no-print" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px', marginBottom: '24px' }}>
-        <div className="sanctuary-card" style={{ padding: '16px', textAlign: 'center' }}>
-          <span style={{ fontSize: '0.78rem', color: 'var(--text-whisper)', fontWeight: 600, textTransform: 'uppercase' }}>Total Check-ins</span>
-          <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.8rem', color: 'var(--primary)', fontWeight: 700 }}>{totalEntries}</div>
+        <div className="sanctuary-card" style={{ padding: '18px 20px' }}>
+          <span style={{ fontSize: '0.76rem', color: 'var(--text-whisper)', fontWeight: 600, letterSpacing: '0.03em' }}>Total Check-ins</span>
+          <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.9rem', color: 'var(--primary)', fontWeight: 600, fontVariantNumeric: 'tabular-nums', marginTop: '4px' }}>{totalEntries}</div>
         </div>
 
-        <div className="sanctuary-card" style={{ padding: '16px', textAlign: 'center' }}>
-          <span style={{ fontSize: '0.78rem', color: 'var(--text-whisper)', fontWeight: 600, textTransform: 'uppercase' }}>Reflections Saved</span>
-          <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.8rem', color: 'var(--accent-rose)', fontWeight: 700 }}>{reflections.length}</div>
+        <div className="sanctuary-card" style={{ padding: '18px 20px' }}>
+          <span style={{ fontSize: '0.76rem', color: 'var(--text-whisper)', fontWeight: 600, letterSpacing: '0.03em' }}>Reflections Saved</span>
+          <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.9rem', color: 'var(--accent-sage)', fontWeight: 600, fontVariantNumeric: 'tabular-nums', marginTop: '4px' }}>{reflections.length}</div>
         </div>
 
-        <div className="sanctuary-card" style={{ padding: '16px', textAlign: 'center' }}>
-          <span style={{ fontSize: '0.78rem', color: 'var(--text-whisper)', fontWeight: 600, textTransform: 'uppercase' }}>Clinical Triggers</span>
-          <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.8rem', color: medicalAlertEntries.length > 0 ? 'var(--alert-text)' : 'var(--text-main)', fontWeight: 700 }}>
+        <div className="sanctuary-card" style={{ padding: '18px 20px' }}>
+          <span style={{ fontSize: '0.76rem', color: 'var(--text-whisper)', fontWeight: 600, letterSpacing: '0.03em' }}>Clinical Triggers</span>
+          <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.9rem', color: medicalAlertEntries.length > 0 ? 'var(--alert-text)' : 'var(--text-main)', fontWeight: 600, fontVariantNumeric: 'tabular-nums', marginTop: '4px' }}>
             {medicalAlertEntries.length}
           </div>
         </div>
@@ -92,7 +92,7 @@ export default function HistoryView({ userId, onNavigate }) {
 
       {isLoading ? (
         <div className="sanctuary-card" style={{ textAlign: 'center', padding: '40px' }}>
-          <p style={{ color: 'var(--text-whisper)' }}>Gathering your diary entries... 🌸</p>
+          <p style={{ color: 'var(--text-whisper)' }}>Loading your diary entries...</p>
         </div>
       ) : checkins.length === 0 && reflections.length === 0 ? (
         <div className="sanctuary-card" style={{ textAlign: 'center', padding: '48px 24px' }}>
@@ -119,10 +119,12 @@ export default function HistoryView({ userId, onNavigate }) {
                   {checkins.map((entry) => (
                     <div key={entry.id} className="sanctuary-card" style={{ padding: '16px 20px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                          <span style={{ fontSize: '1.6rem' }}>💗</span>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                          <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'var(--primary-soft)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                            <Heart size={18} />
+                          </div>
                           <div>
-                            <strong style={{ fontSize: '1.05rem', color: 'var(--primary)' }}>{entry.emotion}</strong>
+                            <strong style={{ fontSize: '1.02rem', color: 'var(--primary)' }}>{entry.emotion}</strong>
                             <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginLeft: '8px' }}>
                               Intensity {entry.intensity}/5
                             </span>
@@ -153,7 +155,7 @@ export default function HistoryView({ userId, onNavigate }) {
                   </h3>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                     {reflections.map((r, idx) => (
-                      <div key={idx} className="sanctuary-card" style={{ padding: '16px 20px', background: 'linear-gradient(135deg, #FFFFFF 0%, #FAF2F6 100%)' }}>
+                      <div key={idx} className="sanctuary-card" style={{ padding: '18px 20px', background: 'var(--bg-ivory-soft)' }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary)' }}>
                             <MessageCircleHeart size={16} /> Companion Note
@@ -268,7 +270,7 @@ export default function HistoryView({ userId, onNavigate }) {
 
                 {/* Sign-off footer */}
                 <div style={{ marginTop: '36px', borderTop: '1px solid #EEE', paddingTop: '16px', display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: 'var(--text-whisper)' }}>
-                  <span>Sickle Mom 💗 Omowunmi Wellness Sanctuary</span>
+                  <span>Omowunmi · Sickle Mom Maternal Wellness Sanctuary</span>
                   <span>End of Patient Summary</span>
                 </div>
               </div>

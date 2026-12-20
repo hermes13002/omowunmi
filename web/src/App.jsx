@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Routes, Route, Navigate, useNavigate, useLocation, Link } from 'react-router-dom';
+import { Routes, Route, Navigate, Outlet, useNavigate, useLocation, Link } from 'react-router-dom';
 import { HeartIcon as Heart } from '@solar-icons/react/linear/heart';
 import { ChatRoundLikeIcon as MessageCircleHeart } from '@solar-icons/react/linear/chat-round-like';
 import { Book2Icon as BookOpen } from '@solar-icons/react/linear/book-2';
@@ -21,7 +21,7 @@ const VIEW_TO_PATH = {
   history: '/diary',
 };
 
-function WorkspaceLayout({ userId, activeCheckinId, onNavigate, onOpenTriage }) {
+function WorkspaceLayout({ onNavigate, onOpenTriage }) {
   const location = useLocation();
   const path = location.pathname;
 
@@ -76,48 +76,7 @@ function WorkspaceLayout({ userId, activeCheckinId, onNavigate, onOpenTriage }) 
 
       {/* Main Viewport */}
       <main className="main-content">
-        <Routes>
-          <Route
-            path="/sanctuary"
-            element={
-              <HomeView
-                userId={userId}
-                onNavigate={onNavigate}
-                onOpenTriage={onOpenTriage}
-              />
-            }
-          />
-          <Route
-            path="/checkin"
-            element={
-              <CheckinView
-                userId={userId}
-                onNavigate={onNavigate}
-                onOpenTriage={onOpenTriage}
-              />
-            }
-          />
-          <Route
-            path="/chat"
-            element={
-              <ChatView
-                userId={userId}
-                checkinId={activeCheckinId}
-                onNavigate={onNavigate}
-                onOpenTriage={onOpenTriage}
-              />
-            }
-          />
-          <Route
-            path="/diary"
-            element={
-              <HistoryView
-                userId={userId}
-                onNavigate={onNavigate}
-              />
-            }
-          />
-        </Routes>
+        <Outlet />
       </main>
 
       {/* Mobile Floating Bottom Navigation Dock */}
@@ -196,49 +155,54 @@ export default function App() {
           element={<LandingView onOpenTriage={() => setIsTriageOpen(true)} />}
         />
         <Route
-          path="/sanctuary"
           element={
             <WorkspaceLayout
-              userId={userId}
-              activeCheckinId={activeCheckinId}
               onNavigate={handleNavigate}
               onOpenTriage={() => setIsTriageOpen(true)}
             />
           }
-        />
-        <Route
-          path="/checkin"
-          element={
-            <WorkspaceLayout
-              userId={userId}
-              activeCheckinId={activeCheckinId}
-              onNavigate={handleNavigate}
-              onOpenTriage={() => setIsTriageOpen(true)}
-            />
-          }
-        />
-        <Route
-          path="/chat"
-          element={
-            <WorkspaceLayout
-              userId={userId}
-              activeCheckinId={activeCheckinId}
-              onNavigate={handleNavigate}
-              onOpenTriage={() => setIsTriageOpen(true)}
-            />
-          }
-        />
-        <Route
-          path="/diary"
-          element={
-            <WorkspaceLayout
-              userId={userId}
-              activeCheckinId={activeCheckinId}
-              onNavigate={handleNavigate}
-              onOpenTriage={() => setIsTriageOpen(true)}
-            />
-          }
-        />
+        >
+          <Route
+            path="/sanctuary"
+            element={
+              <HomeView
+                userId={userId}
+                onNavigate={handleNavigate}
+                onOpenTriage={() => setIsTriageOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/checkin"
+            element={
+              <CheckinView
+                userId={userId}
+                onNavigate={handleNavigate}
+                onOpenTriage={() => setIsTriageOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/chat"
+            element={
+              <ChatView
+                userId={userId}
+                checkinId={activeCheckinId}
+                onNavigate={handleNavigate}
+                onOpenTriage={() => setIsTriageOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/diary"
+            element={
+              <HistoryView
+                userId={userId}
+                onNavigate={handleNavigate}
+              />
+            }
+          />
+        </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 

@@ -157,10 +157,12 @@ export default function ChatView({ userId, checkinId, onOpenTriage, onNavigate }
       {/* Header */}
       <div className="chat-header">
         <div className="omowunmi-profile">
-          <div className="omowunmi-avatar">💗</div>
+          <div className="omowunmi-avatar">
+            <HeartHandshake size={20} />
+          </div>
           <div className="omowunmi-meta">
             <h3>Omowunmi</h3>
-            <p>Empathetic Maternal Companion</p>
+            <p>Maternal Companion</p>
           </div>
         </div>
 
@@ -187,14 +189,16 @@ export default function ChatView({ userId, checkinId, onOpenTriage, onNavigate }
       {/* Checkin Context Strip */}
       {activeCheckin && (
         <div style={{
-          background: 'rgba(253, 243, 246, 0.9)',
-          padding: '8px 20px',
-          fontSize: '0.8rem',
-          color: 'var(--primary)',
+          background: 'var(--bg-ivory-soft)',
+          padding: '10px 20px',
+          fontSize: '0.82rem',
+          color: 'var(--primary-dark)',
           borderBottom: '1px solid var(--border-subtle)',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between'
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '8px'
         }}>
           <span>
             Reflecting on your <strong>{activeCheckin.emotion}</strong> check-in ({activeCheckin.intensity}/5)
@@ -244,7 +248,7 @@ export default function ChatView({ userId, checkinId, onOpenTriage, onNavigate }
         {isSending && (
           <div className="chat-bubble-row assistant">
             <div className="bubble-content" style={{ color: 'var(--text-whisper)', fontStyle: 'italic' }}>
-              Omowunmi is holding space... 💗
+              Omowunmi is replying...
             </div>
           </div>
         )}
@@ -296,7 +300,7 @@ export default function ChatView({ userId, checkinId, onOpenTriage, onNavigate }
         <div className="modal-overlay" onClick={() => setShowClosingModal(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3>A Thought to Carry With You 🌸</h3>
+              <h3>A Thought to Carry With You</h3>
               <button className="modal-close-btn" onClick={() => setShowClosingModal(false)}>
                 <X size={20} />
               </button>

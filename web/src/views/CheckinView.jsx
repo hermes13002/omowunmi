@@ -25,11 +25,11 @@ export default function CheckinView({ userId, onNavigate, onOpenTriage }) {
   }, []);
 
   const intensityDescriptors = {
-    1: { label: "Very Gentle", desc: "A soft, quiet whisper of emotion", color: "#FDE8EF", ringColor: "#F4B6CC" },
-    2: { label: "Mild", desc: "Noticeable, but manageable right now", color: "#FBD2E1", ringColor: "#EAA6C1" },
-    3: { label: "Moderate", desc: "Present and demanding your attention", color: "#F8B7CE", ringColor: "#D47A9A" },
-    4: { label: "Strong", desc: "Heavy or pressing deeply into your day", color: "#C96D8F", ringColor: "#A95F7D" },
-    5: { label: "Very Intense", desc: "Overpowering; your mind or body needs care right now", color: "#813F59", ringColor: "#672E45" },
+    1: { label: "Very Gentle", desc: "A soft, quiet level of emotion", color: "#F6EFE8", ringColor: "#D8C2B8" },
+    2: { label: "Mild", desc: "Noticeable, but manageable right now", color: "#F3E3E9", ringColor: "#DDAFC0" },
+    3: { label: "Moderate", desc: "Present and asking for your attention", color: "#EBCAD6", ringColor: "#C87995" },
+    4: { label: "Strong", desc: "Heavy or pressing into your day", color: "#BE6B88", ringColor: "#9E5471" },
+    5: { label: "Very Intense", desc: "Overwhelming; your mind or body needs care right now", color: "#813F59", ringColor: "#672E45" },
   };
 
   const handleNextStep = () => {
@@ -78,7 +78,7 @@ export default function CheckinView({ userId, onNavigate, onOpenTriage }) {
       <div className="step-progress-wrapper">
         <div className="step-tracker">
           <span className="step-tracker-label">
-            {step <= 3 ? `Step ${step} of 3 · Taking Your Time` : 'Your Reflection'}
+            {step <= 3 ? `Step ${step} of 3` : 'Check-in Saved'}
           </span>
           <div className="step-dots">
             {[1, 2, 3].map((s) => (
@@ -242,7 +242,7 @@ export default function CheckinView({ userId, onNavigate, onOpenTriage }) {
               disabled={!selectedTrigger || isSubmitting}
               onClick={handleSubmit}
             >
-              {isSubmitting ? 'Saving...' : 'Save My Check-in 💗'}
+              {isSubmitting ? 'Saving...' : 'Save My Check-in'}
             </button>
           </div>
         </div>
@@ -269,7 +269,7 @@ export default function CheckinView({ userId, onNavigate, onOpenTriage }) {
 
           {/* Entry Summary Card */}
           <div style={{
-            background: 'var(--bg-sanctuary)',
+            background: 'var(--bg-ivory-soft)',
             borderRadius: 'var(--radius-lg)',
             padding: '20px',
             maxWidth: '440px',

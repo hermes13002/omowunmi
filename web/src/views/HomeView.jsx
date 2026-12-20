@@ -1,26 +1,28 @@
 import { useState, useEffect } from 'react';
 import { HeartIcon as Heart } from '@solar-icons/react/linear/heart';
-import { StarsMinimalisticIcon as Sparkles } from '@solar-icons/react/linear/stars-minimalistic';
+import { RestartIcon as RefreshIcon } from '@solar-icons/react/linear/restart';
 import { ChatRoundLikeIcon as MessageCircleHeart } from '@solar-icons/react/linear/chat-round-like';
-import { Book2Icon as BookOpen } from '@solar-icons/react/linear/book-2';
 import { ShieldWarningIcon as ShieldAlert } from '@solar-icons/react/linear/shield-warning';
 import { ArrowRightIcon as ArrowRight } from '@solar-icons/react/linear/arrow-right';
 import { Sun2Icon as Sun } from '@solar-icons/react/linear/sun-2';
 import { MoonStarsIcon as Moon } from '@solar-icons/react/linear/moon-stars';
 import { WaterdropIcon as Droplets } from '@solar-icons/react/linear/waterdrop';
+import { HeartPulse2Icon as WatermarkHeart } from '@solar-icons/react/bold-duotone/heart-pulse-2';
+import { ChatRoundLikeIcon as WatermarkChat } from '@solar-icons/react/bold-duotone/chat-round-like';
+import { DocumentMedicineIcon as WatermarkReport } from '@solar-icons/react/bold-duotone/document-medicine';
 import { fetchLatestCheckin } from '../api';
+
+const AFFIRMATIONS = [
+  "Your body is doing demanding work every day. Rest is part of your care.",
+  "Navigating sickle cell during pregnancy takes real steadiness. Give yourself grace today.",
+  "You do not need to solve everything in one afternoon. Take the next hour as it comes.",
+  "Feeling tired, frustrated, or worried does not undo your strength. It is okay to ask for help.",
+  "Keeping warm, hydrated, and heard matters just as much as checking off a list.",
+];
 
 export default function HomeView({ userId, onNavigate, onOpenTriage }) {
   const [latestCheckin, setLatestCheckin] = useState(null);
   const [affirmationIdx, setAffirmationIdx] = useState(0);
-
-  const affirmations = [
-    "Your body is doing miraculous, hard work every single second. Honor your need to rest.",
-    "Living with sickle cell while expecting takes immense bravery. Give yourself gentle grace today.",
-    "You do not have to have everything figured out right now. One breath at a time.",
-    "Your feelings are completely valid. It is okay to be tired, and it is okay to ask for help.",
-    "You and your baby are a resilient team. Rest is productive care.",
-  ];
 
   useEffect(() => {
     fetchLatestCheckin(userId).then((res) => {
@@ -30,34 +32,33 @@ export default function HomeView({ userId, onNavigate, onOpenTriage }) {
 
   const getTimeGreeting = () => {
     const hour = new Date().getHours();
-    if (hour < 12) return { text: "Good morning, Mama", icon: <Sun size={18} /> };
-    if (hour < 18) return { text: "Good afternoon, Mama", icon: <Sun size={18} /> };
-    return { text: "Good evening, Mama", icon: <Moon size={18} /> };
+    if (hour < 12) return { text: 'Good morning', icon: <Sun size={16} /> };
+    if (hour < 18) return { text: 'Good afternoon', icon: <Sun size={16} /> };
+    return { text: 'Good evening', icon: <Moon size={16} /> };
   };
 
   const greeting = getTimeGreeting();
 
   const nextAffirmation = () => {
-    setAffirmationIdx((prev) => (prev + 1) % affirmations.length);
+    setAffirmationIdx((prev) => (prev + 1) % AFFIRMATIONS.length);
   };
 
   return (
     <div className="home-view">
-      {/* Hero Presentation */}
-      <section className="hero-sanctuary">
+      {/* Editorial Sanctuary Hero */}
+      <section className="hero-sanctuary workspace-hero">
         <div className="hero-tag">
           {greeting.icon}
           <span>{greeting.text}</span>
         </div>
-        <h2>Welcome to your sanctuary. I'm Omowunmi.</h2>
+        <h2>Your quiet workspace for sickle cell pregnancy.</h2>
         <p>
-          Carrying new life while managing sickle cell disease is a unique, deeply courageous journey.
-          This is your private, quiet harbor to express how you feel, track subtle body signals,
-          and find warmth without judgment.
+          Log how today feels, talk through what is on your mind with Omowunmi, and keep clear
+          notes ready for your OB or hematology visits.
         </p>
         <div className="hero-actions">
           <button className="btn-primary" onClick={() => onNavigate('checkin')}>
-            <Heart size={18} /> Begin Today's Check-in
+            <Heart size={18} /> Begin Today&apos;s Check-in
           </button>
           <button className="btn-secondary" onClick={() => onNavigate('chat')}>
             <MessageCircleHeart size={18} /> Talk with Omowunmi
@@ -65,45 +66,39 @@ export default function HomeView({ userId, onNavigate, onOpenTriage }) {
         </div>
       </section>
 
-      {/* Daily Affirmation Card */}
-      <div className="sanctuary-card" style={{ marginBottom: '24px', background: 'linear-gradient(135deg, #FFFDFE 0%, #FAF0F4 100%)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-          <div className="pill-badge">
-            <Sparkles size={14} /> Daily Affirmation
-          </div>
-          <button
-            onClick={nextAffirmation}
-            style={{ background: 'none', border: 'none', color: 'var(--primary)', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}
-          >
-            Read another ✨
+      {/* Daily Note Card */}
+      <div className="sanctuary-card workspace-note-card">
+        <div className="workspace-note-header">
+          <span className="workspace-note-label">Daily reminder</span>
+          <button type="button" className="workspace-note-next" onClick={nextAffirmation}>
+            <RefreshIcon size={14} />
+            <span>Next note</span>
           </button>
         </div>
-        <blockquote style={{
-          fontFamily: 'var(--font-serif)',
-          fontSize: '1.18rem',
-          color: 'var(--primary)',
-          lineHeight: '1.6',
-          fontStyle: 'italic',
-          paddingLeft: '14px',
-          borderLeft: '3px solid var(--accent-rose)'
-        }}>
-          "{affirmations[affirmationIdx]}"
+        <blockquote className="workspace-note-quote">
+          &ldquo;{AFFIRMATIONS[affirmationIdx]}&rdquo;
         </blockquote>
       </div>
 
-      {/* Latest Mood Banner */}
+      {/* Latest Check-in Banner */}
       {latestCheckin && (
-        <div className="sanctuary-card interactive" style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px' }}>
+        <div className="sanctuary-card interactive workspace-latest-card">
           <div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-whisper)', fontWeight: 600, textTransform: 'uppercase', marginBottom: '4px' }}>
-              Your Most Recent Check-in ({latestCheckin.date})
+            <div className="workspace-latest-meta">
+              Most recent check-in · {latestCheckin.date}
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <span style={{ fontSize: '1.6rem' }}>💗</span>
+            <div className="workspace-latest-row">
+              <div className="workspace-latest-icon">
+                <Heart size={18} />
+              </div>
               <div>
-                <strong style={{ fontSize: '1.1rem', color: 'var(--primary)' }}>{latestCheckin.emotion}</strong>
+                <strong style={{ fontSize: '1.05rem', color: 'var(--primary)' }}>
+                  {latestCheckin.emotion}
+                </strong>
                 <span style={{ margin: '0 8px', color: 'var(--border-subtle)' }}>•</span>
-                <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>Intensity {latestCheckin.intensity}/5</span>
+                <span style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+                  Intensity {latestCheckin.intensity}/5
+                </span>
                 {latestCheckin.trigger !== 'None' && (
                   <span className="pill-badge" style={{ marginLeft: '10px' }}>
                     {latestCheckin.trigger}
@@ -122,87 +117,87 @@ export default function HomeView({ userId, onNavigate, onOpenTriage }) {
         </div>
       )}
 
-      {/* 3 Core Experience Pillars */}
-      <h3 className="section-title" style={{ fontSize: '1.35rem', marginTop: '10px' }}>Your Wellness Harbor</h3>
-      <p className="section-subtitle">Take whatever you need in this moment. There are no expectations.</p>
+      {/* 3 Core Workspace Cards with Watermark Solar Icons */}
+      <h3 className="section-title" style={{ fontSize: '1.35rem', marginTop: '8px' }}>
+        Inside your workspace
+      </h3>
+      <p className="section-subtitle">
+        Choose what helps right now. Every entry stays private on your device.
+      </p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px', marginBottom: '32px' }}>
-        {/* Pillar 1 */}
-        <div className="sanctuary-card interactive" onClick={() => onNavigate('checkin')} style={{ cursor: 'pointer' }}>
-          <div style={{ width: '44px', height: '44px', borderRadius: '14px', background: 'var(--primary-soft)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '14px' }}>
-            <Heart size={22} />
+      <div className="workspace-pillars-grid">
+        <button
+          type="button"
+          className="workspace-pillar-card"
+          onClick={() => onNavigate('checkin')}
+        >
+          <div className="workspace-pillar-content">
+            <h4>60-Second Check-in</h4>
+            <p>
+              Capture your emotional state, intensity level, and any physical or daily triggers.
+            </p>
+            <div className="landing-trust-divider" aria-hidden="true" />
+            <span className="workspace-pillar-link">
+              Start check-in <ArrowRight size={14} />
+            </span>
           </div>
-          <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.15rem', color: 'var(--primary)', marginBottom: '6px' }}>
-            Gentle Emotional Check-in
-          </h4>
-          <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>
-            Tune in to your feelings, body intensity, and stressors in an unhurried, stepped check-in.
-          </p>
-        </div>
+          <WatermarkHeart className="landing-trust-watermark" size={96} aria-hidden="true" />
+        </button>
 
-        {/* Pillar 2 */}
-        <div className="sanctuary-card interactive" onClick={() => onNavigate('chat')} style={{ cursor: 'pointer' }}>
-          <div style={{ width: '44px', height: '44px', borderRadius: '14px', background: 'var(--accent-lavender)', color: '#6A3785', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '14px' }}>
-            <MessageCircleHeart size={22} />
+        <button
+          type="button"
+          className="workspace-pillar-card"
+          onClick={() => onNavigate('chat')}
+        >
+          <div className="workspace-pillar-content">
+            <h4>Omowunmi Companion</h4>
+            <p>
+              Talk through anxiety, fatigue, or clinic prep, or switch on Reflection Mode for calm
+              prompts.
+            </p>
+            <div className="landing-trust-divider" aria-hidden="true" />
+            <span className="workspace-pillar-link">
+              Open chat <ArrowRight size={14} />
+            </span>
           </div>
-          <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.15rem', color: 'var(--primary)', marginBottom: '6px' }}>
-            Companion Chat & Reflection
-          </h4>
-          <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>
-            Share your heart with Omowunmi. Guided breathing, gentle listening, and supportive reflection.
-          </p>
-        </div>
+          <WatermarkChat className="landing-trust-watermark" size={96} aria-hidden="true" />
+        </button>
 
-        {/* Pillar 3 */}
-        <div className="sanctuary-card interactive" onClick={() => onNavigate('history')} style={{ cursor: 'pointer' }}>
-          <div style={{ width: '44px', height: '44px', borderRadius: '14px', background: 'var(--accent-sage-bg)', color: 'var(--accent-sage)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '14px' }}>
-            <BookOpen size={22} />
+        <button
+          type="button"
+          className="workspace-pillar-card"
+          onClick={() => onNavigate('history')}
+        >
+          <div className="workspace-pillar-content">
+            <h4>Diary &amp; Visit Report</h4>
+            <p>
+              Review past entries and print a clean summary for your OB/GYN or hematology team.
+            </p>
+            <div className="landing-trust-divider" aria-hidden="true" />
+            <span className="workspace-pillar-link">
+              Open diary <ArrowRight size={14} />
+            </span>
           </div>
-          <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.15rem', color: 'var(--primary)', marginBottom: '6px' }}>
-            Diary & Doctor Visit Report
-          </h4>
-          <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>
-            Review your emotional trends and export a clear, 1-click summary for your OB or Hematologist.
-          </p>
-        </div>
+          <WatermarkReport className="landing-trust-watermark" size={96} aria-hidden="true" />
+        </button>
       </div>
 
-      {/* Maternal SCD Quick Guidance Banner */}
-      <div style={{
-        background: 'rgba(255, 255, 255, 0.75)',
-        border: '1.5px dashed var(--accent-rose)',
-        borderRadius: 'var(--radius-lg)',
-        padding: '20px 24px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flexWrap: 'wrap',
-        gap: '14px'
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-          <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#FFF0F5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary)' }}>
-            <Droplets size={20} />
+      {/* Hydration & Clinical Warning Strip */}
+      <div className="workspace-care-strip">
+        <div className="workspace-care-info">
+          <div className="workspace-care-icon">
+            <Droplets size={19} />
           </div>
           <div>
-            <h5 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--primary)' }}>Gentle Hydration & Warmth Check</h5>
-            <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>Staying warm and sipping warm fluids is foundational care during sickle pregnancy.</p>
+            <h5>Hydration and warmth check</h5>
+            <p>
+              Keeping warm and sipping fluids throughout the day helps lower common sickle cell
+              triggers during pregnancy.
+            </p>
           </div>
         </div>
-        <button
-          onClick={onOpenTriage}
-          style={{
-            background: 'none',
-            border: 'none',
-            color: 'var(--alert-text)',
-            fontSize: '0.84rem',
-            fontWeight: 700,
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px'
-          }}
-        >
-          <ShieldAlert size={16} /> Clinical Warning Signs
+        <button type="button" onClick={onOpenTriage} className="workspace-care-alert-btn">
+          <ShieldAlert size={16} /> Clinical warning signs
         </button>
       </div>
     </div>
