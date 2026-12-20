@@ -24,9 +24,10 @@ const VIEW_TO_PATH = {
 function WorkspaceLayout({ onNavigate, onOpenTriage }) {
   const location = useLocation();
   const path = location.pathname;
+  const isChatRoute = path === '/chat';
 
   return (
-    <div className="app-container">
+    <div className={`app-container ${isChatRoute ? 'is-chat-route' : ''}`}>
       {/* Top Header */}
       <header className="app-header">
         <div className="header-inner">
@@ -75,7 +76,7 @@ function WorkspaceLayout({ onNavigate, onOpenTriage }) {
       </header>
 
       {/* Main Viewport */}
-      <main className="main-content">
+      <main className={`main-content ${isChatRoute ? 'is-chat-route' : ''}`}>
         <Outlet />
       </main>
 
@@ -111,20 +112,22 @@ function WorkspaceLayout({ onNavigate, onOpenTriage }) {
         </button>
       </nav>
 
-      {/* Application Footer */}
-      <footer className="no-print" style={{
-        textAlign: 'center',
-        padding: '24px 20px',
-        fontSize: '0.78rem',
-        color: 'var(--text-whisper)',
-        borderTop: '1px solid var(--border-subtle)',
-        marginTop: 'auto'
-      }}>
-        <p>
-          Sickle Mom · Omowunmi Maternal Wellness Platform.<br />
-          An empathetic emotional sanctuary for sickle cell pregnancy. Not a replacement for professional clinical care.
-        </p>
-      </footer>
+      {/* Application Footer (hidden on full-height chat view to avoid double scrollbars) */}
+      {!isChatRoute && (
+        <footer className="no-print" style={{
+          textAlign: 'center',
+          padding: '24px 20px',
+          fontSize: '0.78rem',
+          color: 'var(--text-whisper)',
+          borderTop: '1px solid var(--border-subtle)',
+          marginTop: 'auto'
+        }}>
+          <p>
+            Sickle Mom · Omowunmi Maternal Wellness Platform.<br />
+            An empathetic emotional sanctuary for sickle cell pregnancy. Not a replacement for professional clinical care.
+          </p>
+        </footer>
+      )}
     </div>
   );
 }

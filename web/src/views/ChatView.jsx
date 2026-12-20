@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { SendSquareIcon as Send } from '@solar-icons/react/linear/send-square';
+import { ArrowUpIcon as Send } from '@solar-icons/react/linear/arrow-up';
 import { StarsMinimalisticIcon as Sparkles } from '@solar-icons/react/linear/stars-minimalistic';
 import { DangerCircleIcon as AlertCircle } from '@solar-icons/react/linear/danger-circle';
 import { HeartShineIcon as HeartHandshake } from '@solar-icons/react/linear/heart-shine';
@@ -22,10 +22,12 @@ export default function ChatView({ userId, checkinId, onOpenTriage, onNavigate }
   const [helpedRating, setHelpedRating] = useState('Yes');
   const [feedbackSaved, setFeedbackSaved] = useState(false);
 
-  const messagesEndRef = useRef(null);
+  const messagesAreaRef = useRef(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const el = messagesAreaRef.current;
+    if (!el) return;
+    el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
   };
 
   useEffect(() => {
@@ -236,7 +238,7 @@ export default function ChatView({ userId, checkinId, onOpenTriage, onNavigate }
       )}
 
       {/* Message Area */}
-      <div className="chat-messages-area">
+      <div className="chat-messages-area" ref={messagesAreaRef}>
         {messages.map((msg) => (
           <div key={msg.id} className={`chat-bubble-row ${msg.sender}`}>
             <div className="bubble-content">
@@ -252,7 +254,6 @@ export default function ChatView({ userId, checkinId, onOpenTriage, onNavigate }
             </div>
           </div>
         )}
-        <div ref={messagesEndRef} />
       </div>
 
       {/* Quick Prompt Chips */}

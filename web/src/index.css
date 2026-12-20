@@ -100,12 +100,26 @@ a {
   flex-direction: column;
 }
 
+.app-container.is-chat-route {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
 .main-content {
   flex: 1;
   max-width: 1040px;
   width: 100%;
   margin: 0 auto;
   padding: 24px 20px 100px;
+}
+
+.main-content.is-chat-route {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 92px;
+  overflow: hidden;
 }
 
 /* ==============================================================================
@@ -287,6 +301,10 @@ a {
   }
   .main-content {
     padding-bottom: 40px;
+  }
+
+  .main-content.is-chat-route {
+    padding-bottom: 18px;
   }
 }
 
@@ -748,8 +766,9 @@ a {
 .chat-shell {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 160px);
-  min-height: 520px;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
   background: #FFFFFF;
   border-radius: var(--radius-xl);
   border: 1px solid var(--border-card);
